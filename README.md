@@ -58,7 +58,6 @@ See [Notes/Note for Florentine.md](Notes/Note%20for%20Florentine.md) for how the
 
 - Build `Code/advisor/`, one reviewed core, and check that it reproduces the six analyses' recorded outputs.
 - Test more problems with a numerical or count output: Auto MPG is the only one so far, its units are not verified, and no analysis has had a count output.
-- Report the F2 of flagging every case beside every decision threshold tuned for F2, under the rule of 30 October; Sepsis tuned a threshold and did not report it.
 - Have the comparison with general-purpose AI chats scored by a second scorer, blind to which report is which, on more datasets and runs.
 - Try the workflow on data that are newer, larger and more varied than the five datasets of the report, which are narrow, and some of them old.
 

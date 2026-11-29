@@ -1,0 +1,27 @@
+{
+  "what": "F2 of flagging every patient (Sepsis), the reference of ML Guide.md section 16, computed after the analysis was finished",
+  "formula": "(1 + beta^2) p / (beta^2 p + 1), beta = 2, i.e. 5p / (4p + 1)",
+  "train": {
+    "patients": 31270,
+    "positive": 984,
+    "p": 0.03146786056923569,
+    "f2_flag_everyone": 0.13974890643640286
+  },
+  "test": {
+    "patients": 7818,
+    "positive": 246,
+    "p": 0.031465848042977744,
+    "f2_flag_everyone": 0.13974096796182686,
+    "f2_flag_everyone_check_sklearn": 0.13974096796182686
+  },
+  "model_for_comparison": {
+    "threshold": 0.04,
+    "test_f2": 0.23260437375745527,
+    "note": "the nested cross-validation F2 is recorded in the Sepsis Appendix and Whole-Project Report Table 4, not in core_final.json"
+  },
+  "sources_sha256": {
+    "06_split.json": "11ce759162187eabb814390455d4a66fd3b1f8f492c3b88c6fc974eeb3162bc8",
+    "core_final.json": "a198da76042dc2d998c763b2b1d928785574f5024a571fc62fe2f89256639252",
+    "core_test_predictions.csv.gz": "52a5cf7825a12ea1391a41119a8284ab635c09e73a928c7d4b4d99b177ec0b48"
+  }
+}
