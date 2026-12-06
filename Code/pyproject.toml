@@ -26,6 +26,7 @@ dependencies = [
     "seaborn>=0.13",
     # Machine learning
     "scikit-learn>=1.9.1",
+    "pymupdf>=2.2",
 ]
 
 [tool.uv]
