@@ -62,6 +62,7 @@ uv add <package>                 # add a dependency, updating uv.lock
 | pyarrow | 25.0.1 |
 | openpyxl | 3.1.5 |
 | scikit-learn | 1.9.1 |
+| pymupdf | 2.2 (reads PDF files; used by `Code/evaluation/make_blind_package.py`) |
 
 Plus `xlrd` for legacy `.xls` and `tabulate` for Markdown tables. Verified by `uv run python check_env.py` on 2026-10-14.
 
