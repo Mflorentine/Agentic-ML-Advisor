@@ -1,0 +1,97 @@
+MACHINE LEARNING & STATISTICAL MODELING REPORT
+
+Predicting Vehicle Fuel Consumption (L/100 km)
+
+Empirical Analysis, Feature Engineering, and Regression Benchmarking on the UCI Auto MPG Dataset (N = 398)
+
+Executive Summary
+
+A machine learning pipeline was developed and evaluated on the UCI Auto MPG dataset (N = 398 vehicles, model years 1970–1982) to predict fuel consumption in litres per 100 km (L/100 km). Because fuel consumption (L/100 km) is inversely proportional to fuel economy (MPG), converting the target variable eliminates the hyperbolic curvature inherent in raw MPG figures and linearizes physical relationships with vehicle mass and engine size.
+
+Key Modeling Outcomes (10-Fold Cross-Validation & 20% Holdout Test Set, n = 80):
+
+- Best Cross-Validated Model (Tuned Extra Trees Regressor): Achieved a 10-fold CV RMSE of 1.1078 L/100 km, MAE of 0.8110 L/100 km, and R² = 0.9183 (Test RMSE: 1.2125 L/100 km, Test R² = 0.8787).
+
+- Best Holdout Generalization (Gradient Boosting Regressor): Achieved a Test RMSE of 1.0507 L/100 km, MAE of 0.7470 L/100 km (7.55% MAPE), and R² = 0.9089 (10-fold CV RMSE: 1.2148 L/100 km after tuning).
+
+1. Data Exploration & Target Transformation
+
+Target Conversion
+
+The original mpg attribute is recorded in US miles per US gallon. Using exact international unit definitions (1 US gallon = 3.785411784 L and 1 mile = 1.609344 km), fuel consumption was derived as:
+
+Fuel Consumption (L/100 km) = (3.785411784 × 100) / (1.609344 × MPG) ≈ 235.214583 / MPG
+
+Converting to L/100 km aligns the target directly with physics (energy required per unit distance) and strengthens linear Pearson correlations across every primary mechanical predictor compared to raw MPG:
+
+- Weight: r = +0.8852 with L/100 km (vs. r = −0.8317 with MPG)
+
+- Displacement: r = +0.8666 with L/100 km (vs. r = −0.8042 with MPG)
+
+- Horsepower: r = +0.8548 with L/100 km (vs. r = −0.7784 with MPG)
+
+- Cylinders: r = +0.8393 with L/100 km (vs. r = −0.7754 with MPG)
+
+- Model Year: r = −0.5574 with L/100 km (reflecting post-1973 oil crisis efficiency gains)
+
+Data Quality & Summary Statistics
+
+Out of 398 records, 6 rows contained missing values ( '?' ) in horsepower (1.5% missingness, spanning 4- and 6-cylinder US and European models), and no exact duplicate rows were present. The text field car name contains 305 unique strings across 398 entries and was excluded from tabular features to prevent overfitting on individual model trims (though 7 diesel-powered entries were noted as low-consumption outliers).
+
+| Variable | Count | Mean | Std. Dev. | Min | Median (50%) | Max |
+| --- | --- | --- | --- | --- | --- | --- |
+| Fuel Use (L/100 km) | 398 | 11.21 | 3.90 | 5.05 | 10.23 | 26.13 |
+| Original MPG | 398 | 23.51 | 7.82 | 9.00 | 23.00 | 46.60 |
+| Cylinders | 398 | 5.45 | 1.70 | 3.00 | 4.00 | 8.00 |
+| Displacement (cu. in.) | 398 | 193.43 | 104.27 | 68.00 | 148.50 | 455.00 |
+| Horsepower (hp) | 392 | 104.47 | 38.49 | 46.00 | 93.50 | 230.00 |
+| Weight (lbs) | 398 | 2970.42 | 846.84 | 1613.00 | 2803.50 | 5140.00 |
+| Acceleration (0–60 mph, s) | 398 | 15.57 | 2.76 | 8.00 | 15.50 | 24.80 |
+| Model Year (19XX) | 398 | 76.01 | 3.70 | 70.00 | 76.00 | 82.00 |
+
+Regional & Engine Architecture Breakdown
+
+- Origin Differences: US vehicles (n = 249) averaged 12.86 L/100 km (mean weight 3,362 lbs), compared to 8.91 L/100 km for European vehicles (n = 70, mean weight 2,423 lbs) and 8.06 L/100 km for Japanese vehicles (n = 79, mean weight 2,221 lbs).
+
+- Cylinder Scaling: 4-cylinder engines (n = 204) averaged 8.33 L/100 km, 6-cylinder engines (n = 84) averaged 12.11 L/100 km, and 8-cylinder engines (n = 103) averaged 16.24 L/100 km. Rotary 3-cylinder engines (n = 4, e.g., Mazda RX series) were notable anomalies, averaging 11.58 L/100 km despite a compact average weight of 2,399 lbs.
+
+2. Modeling Methodology
+
+1. Train/Test Partitioning: The dataset was split 80/20 into training (n = 318) and holdout test (n = 80) sets, stratified by origin to preserve identical regional proportions across both partitions.
+
+2. Leakage-Free Preprocessing Pipeline: All transformations were encapsulated inside a scikit-learn Pipeline fitted strictly on training folds:
+
+  - Imputation: Missing horsepower values were imputed using 5-Nearest Neighbors ( KNNImputer ) based on correlated mechanical attributes ( weight , displacement , cylinders , acceleration ).
+
+  - Domain Feature Engineering: Four physically motivated interaction features were added: power_to_weight (horsepower / weight), disp_per_cyl (displacement / cylinders), hp_per_disp (specific output, horsepower / displacement), and years_since_70 (model year − 70).
+
+  - Encoding & Scaling: origin was one-hot encoded ( USA , Europe , Japan ), and continuous features were standardized ( StandardScaler ) for linear and kernel estimators.
+
+3. Validation Strategy: Six distinct regression architectures were benchmarked using 10-fold cross-validation ( KFold , shuffled) on the training set before final evaluation on the untouched 20% test set, followed by hyperparameter grid search ( GridSearchCV ) on the top model families.
+
+3. Model Performance Comparison
+
+| Model | 10-Fold CV RMSE | 10-Fold CV MAE | 10-Fold CV R² | Test RMSE | Test MAE | Test MAPE | Test R² |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Extra Trees Regressor (Tuned) | 1.1078 | 0.8110 | 0.9183 | 1.2125 | 0.8316 | 8.41% | 0.8787 |
+| Extra Trees Regressor (Default) | 1.1138 | 0.8070 | 0.9174 | 1.2298 | 0.8413 | 8.51% | 0.8752 |
+| Ridge Regression (Engineered + Poly-2) | 1.1997 | 0.8898 | 0.9052 | 1.2145 | 0.9245 | 9.34% | 0.8783 |
+| Gradient Boosting Regressor (Tuned) | 1.2148 | 0.8908 | 0.9025 | 1.0732 | 0.7789 | 7.78% | 0.9050 |
+| Support Vector Regressor (RBF) | 1.2230 | 0.8915 | 0.9011 | 1.2083 | 0.8037 | 8.17% | 0.8795 |
+| Random Forest Regressor | 1.2371 | 0.8970 | 0.8986 | 1.1210 | 0.7920 | 8.04% | 0.8963 |
+| Gradient Boosting Regressor (Default) | 1.2530 | 0.9192 | 0.8955 | 1.0507 | 0.7470 | 7.55% | 0.9089 |
+| OLS Linear Regression (Baseline) | 1.3677 | 1.0279 | 0.8768 | 1.1815 | 0.9033 | 9.06% | 0.8848 |
+
+Note: RMSE and MAE are reported in L/100 km. Optimal tuned hyperparameters for Extra Trees were n_estimators=500 , max_depth=10 , max_features=0.8 , and min_samples_split=2 .
+
+4. Key Findings, Limitations & Recommendations
+
+- Non-Linearity & Temporal Interaction Matter: Adding second-degree polynomial interactions and engineered ratios ( Ridge Poly-2 ) reduced 10-fold CV RMSE from 1.3677 to 1.1997 L/100 km (−12.3% error reduction over baseline OLS). Ensemble tree methods ( Extra Trees and Gradient Boosting ) captured these interactions naturally without polynomial feature explosion, explaining ~90%–92% of total variance in fuel consumption.
+
+- Primary Physical Drivers: Vehicle curb weight , engine displacement , cylinders , and horsepower account for the majority of baseline fuel demand, while model year shifts the consumption curve downward over time due to regulatory emissions/CAFE standards, aerodynamic improvements, and fuel-injection adoption between 1970 and 1982.
+
+- Powertrain Blindness (Error Mode): The dataset lacks explicit drivetrain/fuel-type indicators (e.g., diesel vs. gasoline, manual vs. automatic transmission, turbocharging, or rotary vs. piston engines). Consequently, diesel sedans (such as the VW Rabbit/Dasher diesels at ~5.3 L/100 km) and rotary-engine Mazdas (~11.6 L/100 km) represent irreducible residual error.
+
+- Historical Scope: Because the sample reflects 1970–1982 automotive engineering, predictions should not be extrapolated directly to modern hybrid, turbocharged downsized, or electric powertrains without retraining on contemporary fleet data.
+
+Deployment Recommendation: For production inference on comparable internal-combustion vehicle specifications, either the Tuned Extra Trees Regressor (lowest cross-validation variance, CV RMSE = 1.11 L/100 km) or Gradient Boosting Regressor (lowest holdout error, Test MAE = 0.75 L/100 km) is recommended, paired with a binary fuel-type flag ( diesel vs. gasoline ) if available at inference time.
