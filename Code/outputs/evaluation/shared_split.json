@@ -1,0 +1,1092 @@
+{
+  "what": "Test errors of the three Auto MPG reports' recommended models on the workspace's shared split",
+  "split": {
+    "file": "Code/outputs/Auto_MPG/split_seed2026.csv",
+    "training_cars": 314,
+    "test_cars": 78,
+    "seed": 2026,
+    "grouped_by": "car_name"
+  },
+  "target": "235.2 / mpg (litres per 100 km), from Code/Auto_MPG/core_final.py",
+  "seeds": {
+    "split": 2026,
+    "bootstrap": 2026,
+    "gemini_models": 2026,
+    "claude_gbr_random_state": 0,
+    "claude_kfold_random_state": 1
+  },
+  "our_settings": {
+    "bootstrap_resamples": 10000,
+    "interval_level": 0.95,
+    "interval": "percentile"
+  },
+  "versions": {
+    "python": "3.12.15",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "pymupdf": "2.2"
+  },
+  "sources_sha256": {
+    "Attachments/Auto MPG/auto-mpg.data": "48b830e11feee5572525f8f1691ddb9d38d3d7b7063edcd8fca672c2a5e17d8d",
+    "Code/outputs/Auto_MPG/split_seed2026.csv": "ebb810188d3cd96b95788a310b0df7b89e286f34f674898520875de75a35b752",
+    "Code/outputs/Auto_MPG/core_final_predictions.csv": "8583d602df8db2e17b7239f55a718a72492258e06487dfddd6dfb8e0bf82b5da",
+    "Code/outputs/Auto_MPG/core_final.json": "e0fd32da051ce08050258ac21a0525d69700f3746989acad773458693c13e040",
+    "Code/outputs/Auto_MPG/core_mae.json": "df9eda69038077cdc133c9605618f85017afc615f39596455f293380bc2be48e",
+    "Code/Auto_MPG/core.py": "4aa2a3fc8c590cf0afe956fe97f4c17158cddb8c5d147d6c2d9e0db55df7ebb9",
+    "Code/Auto_MPG/core_cv.py": "8f4859c2c13bb6e26e38f4f02e010c6e9aaca860091b7d8cda462a0ff4f9cde7",
+    "Code/Auto_MPG/core_final.py": "fc73659298e0739daaa7dc0eed788781b731d3d5828287985fc32b52c4546fad",
+    "Attachments/Evaluation/Claude files/fuel_model.py": "9e46fd1e19710214fe105d3649f4172016f708a066bcc7052ba4d545bfec4c55",
+    "Attachments/Evaluation/auto-mpg.csv": "4d1564b033e7df2a3f47c3b914afe2dddbdb579afdb93d373751a235b227e90b",
+    "Attachments/Evaluation/Gemini Report.pdf": "0399be3150e7add8a1352d2538313e32e1f1482d42748ac493b674a7475b5003",
+    "Code/evaluation/shared_split_comparison.py": "2f3236a87b1f5d056e5aa107d60740df80d28ea1963b9c518fe7e76486fffba1"
+  },
+  "models": {
+    "baseline": "Baseline: average fuel use of the training cars",
+    "workspace": "Workspace: k-nearest neighbours (recorded predictions)",
+    "claude": "Claude: tuned gradient boosting (its procedure re-run on our training cars)",
+    "gemini_et": "Gemini: tuned Extra Trees (our reconstruction)",
+    "gemini_gb": "Gemini: gradient boosting, default settings (our reconstruction)"
+  },
+  "metrics_litres_per_100km": {
+    "baseline": {
+      "rmse": 3.6583910747056256,
+      "mae": 3.017951754303933
+    },
+    "workspace": {
+      "rmse": 1.077199215342851,
+      "mae": 0.8097452052273447
+    },
+    "claude": {
+      "rmse": 1.1293038293481168,
+      "mae": 0.8066934265453801
+    },
+    "gemini_et": {
+      "rmse": 0.9300093518703473,
+      "mae": 0.6638826041605369
+    },
+    "gemini_gb": {
+      "rmse": 1.1279009764783456,
+      "mae": 0.8584182502474101
+    }
+  },
+  "bootstrap": {
+    "baseline": {
+      "rmse": [
+        3.1554391714089176,
+        4.164389247447999
+      ],
+      "rmse_minus_workspace": [
+        2.036139022699595,
+        3.1185489335894316
+      ],
+      "rmse_share_of_resamples_below_workspace": 0.0,
+      "mae": [
+        2.5631980229767644,
+        3.4863756180087533
+      ],
+      "mae_minus_workspace": [
+        1.7205037685199762,
+        2.7059099207219184
+      ],
+      "mae_share_of_resamples_below_workspace": 0.0
+    },
+    "workspace": {
+      "rmse": [
+        0.870171408456819,
+        1.2945338946792062
+      ],
+      "mae": [
+        0.6593799783030596,
+        0.9763904502244715
+      ]
+    },
+    "claude": {
+      "rmse": [
+        0.8868645044538401,
+        1.3647736086836941
+      ],
+      "rmse_minus_workspace": [
+        -0.11165374896397194,
+        0.22879719651518418
+      ],
+      "rmse_share_of_resamples_below_workspace": 0.28,
+      "mae": [
+        0.6409085900748666,
+        0.9909495405402032
+      ],
+      "mae_minus_workspace": [
+        -0.1440277157601004,
+        0.14804393824018394
+      ],
+      "mae_share_of_resamples_below_workspace": 0.515
+    },
+    "gemini_et": {
+      "rmse": [
+        0.705296617807184,
+        1.1554433253087248
+      ],
+      "rmse_minus_workspace": [
+        -0.3812086016277956,
+        0.08261727757719174
+      ],
+      "rmse_share_of_resamples_below_workspace": 0.8944,
+      "mae": [
+        0.5273547892405214,
+        0.8197378994389829
+      ],
+      "mae_minus_workspace": [
+        -0.28767419164156494,
+        -0.0021009142682156846
+      ],
+      "mae_share_of_resamples_below_workspace": 0.9765
+    },
+    "gemini_gb": {
+      "rmse": [
+        0.9173388224978806,
+        1.3383004708289599
+      ],
+      "rmse_minus_workspace": [
+        -0.16464568254169207,
+        0.2573450612660236
+      ],
+      "rmse_share_of_resamples_below_workspace": 0.3112,
+      "mae": [
+        0.7023888730657875,
+        1.031440475318561
+      ],
+      "mae_minus_workspace": [
+        -0.10561188253240446,
+        0.20548143868084648
+      ],
+      "mae_share_of_resamples_below_workspace": 0.2715
+    }
+  },
+  "workspace_check": {
+    "k_chosen": 3,
+    "refit_matches_recorded_predictions": true,
+    "max_abs_difference_refit_vs_recorded": 3.552713678800501e-15
+  },
+  "claude_settings_read_from_code": {
+    "num": [
+      "cylinders",
+      "displacement",
+      "horsepower",
+      "weight",
+      "acceleration",
+      "year"
+    ],
+    "cat": [
+      "origin"
+    ],
+    "own_conversion_factor": 235.215,
+    "year_offset": 1900,
+    "year_from": "model year",
+    "own_data_path": "/mnt/user-data/uploads/auto-mpg.csv",
+    "own_split": {
+      "GroupShuffleSplit": {
+        "n_splits": 1,
+        "test_size": 0.2,
+        "random_state": 42
+      },
+      "groups": "car name"
+    },
+    "cv": {
+      "n_splits": 5,
+      "shuffle": true,
+      "random_state": 1
+    },
+    "grid": {
+      "gradientboostingregressor__n_estimators": [
+        200,
+        400
+      ],
+      "gradientboostingregressor__learning_rate": [
+        0.02,
+        0.05
+      ],
+      "gradientboostingregressor__max_depth": [
+        2,
+        3,
+        4
+      ]
+    },
+    "scoring": "neg_mean_absolute_error",
+    "n_jobs": -1,
+    "gbr_fixed": {
+      "subsample": 0.8,
+      "random_state": 0
+    },
+    "imputer": {
+      "strategy": "median"
+    },
+    "onehot": {
+      "drop": "first"
+    },
+    "scaled_for_gb": false
+  },
+  "claude_best_params_on_our_training_cars": {
+    "learning_rate": 0.05,
+    "max_depth": 2,
+    "n_estimators": 200
+  },
+  "claude_cv_mae_of_best_on_our_training_cars": 0.9897206068355422,
+  "gemini_settings_read_from_pdf": {
+    "extra_trees": {
+      "n_estimators": 500,
+      "max_depth": 10,
+      "max_features": 0.8,
+      "min_samples_split": 2
+    },
+    "extra_trees_source_text": "n_estimators=500 , max_depth=10 , max_features=0.8 , and min_samples_split=2",
+    "knn_imputer_neighbours": 5,
+    "ratios": [
+      [
+        "power_to_weight",
+        "horsepower",
+        "weight"
+      ],
+      [
+        "disp_per_cyl",
+        "displacement",
+        "cylinders"
+      ],
+      [
+        "hp_per_disp",
+        "horsepower",
+        "displacement"
+      ]
+    ],
+    "years_since_base": 70,
+    "origin_categories": [
+      "USA",
+      "Europe",
+      "Japan"
+    ],
+    "own_training_cars": 318,
+    "own_total_cars": 398,
+    "gb_quoted_test_rmse_mae": [
+      "1.0507",
+      "0.7470"
+    ]
+  },
+  "gemini_feature_columns": [
+    "displacement",
+    "horsepower",
+    "weight",
+    "acceleration",
+    "model_year",
+    "cylinders",
+    "power_to_weight",
+    "disp_per_cyl",
+    "hp_per_disp",
+    "years_since_70",
+    "origin (one-hot)"
+  ],
+  "claude_changes": [
+    "Data: the workspace's 392 cars with a horsepower value (core_final.load_all) instead of `/mnt/user-data/uploads/auto-mpg.csv` (the 398 cars of the CSV file it was given); its median filling of missing values is kept but has nothing to fill.",
+    "Target: the workspace's 235.2 / mpg instead of its own 235.215 / mpg, so that every model is scored against the same values.",
+    "Split: the workspace's split (314 training and 78 test cars, by car name, seed 2026) instead of its own GroupShuffleSplit {'n_splits': 1, 'test_size': 0.2, 'random_state': 42} by car name.",
+    "Column names mapped: model_year to 'model year' (and so 'model year' + 1900 to 'year', as in its code); car name not used, as in its code.",
+    "Left out, because none of it affects the tuned model: the exploration printouts, the cross-validation of its other four models, the weight-only check, permutation importance, the residual summaries, and the refit on all cars with the save to fuel_model.joblib.",
+    "Kept as written: features ['cylinders', 'displacement', 'horsepower', 'weight', 'acceleration', 'year', 'origin']; SimpleImputer {'strategy': 'median'}; OneHotEncoder {'drop': 'first'}; no scaling for boosting; GradientBoostingRegressor {'subsample': 0.8, 'random_state': 0}; grid {'gradientboostingregressor__n_estimators': [200, 400], 'gradientboostingregressor__learning_rate': [0.02, 0.05], 'gradientboostingregressor__max_depth': [2, 3, 4]}; KFold {'n_splits': 5, 'shuffle': True, 'random_state': 1} (not grouped by car name); scoring 'neg_mean_absolute_error'; n_jobs -1."
+  ],
+  "gemini_assumptions": [
+    "Extra Trees uses the tuned settings stated in the PDF (n_estimators=500 , max_depth=10 , max_features=0.8 , and min_samples_split=2), not re-tuned, because the PDF gives no grid. Gemini chose them by cross-validation on its own split (stratified by origin, 318 training cars of 398), which may have included some of our 78 test cars.",
+    "Gradient boosting uses scikit-learn's default settings. The PDF gives no tuned settings, and the test errors it quotes for the gradient boosting it recommends (RMSE 1.0507, MAE 0.7470) are those of its 'Default' row.",
+    "All settings not stated in the PDF are scikit-learn's defaults (scikit-learn 1.9.1).",
+    "Random seeds are not stated; both models use the workspace's seed 2026.",
+    "Features: the six recorded inputs ['displacement', 'horsepower', 'weight', 'acceleration', 'model_year', 'cylinders'], origin one-hot with all three codes kept (USA, Europe, Japan in the PDF; the codes are used as they are), and the four added features ['power_to_weight', 'disp_per_cyl', 'hp_per_disp', 'years_since_70'], kept beside the originals since the PDF says they were added. years_since_70 is model year minus 70, which equals the earliest model year in the training cars (70).",
+    "Missing horsepower is filled with a 5-nearest-neighbour imputer, as stated; with the six cars already dropped it has nothing to fill. It is applied to all numeric columns rather than only to horsepower from the four named attributes, which makes no difference here.",
+    "No scaling, since the PDF scales only for linear and kernel models. Car name is not used, as stated."
+  ],
+  "limits": [
+    "The 78 test cars were already used once, by the workspace's final evaluation. This second use compares models; it changes nothing in the finished analysis, whose recommendation was made before the test.",
+    "Gemini's two models are our reconstructions from the PDF, with the assumptions listed above, not Gemini's own code. Its Extra Trees settings were tuned on Gemini's own split, which may have included some of these test cars.",
+    "All models use the workspace's cleaning (the six cars without horsepower dropped) and its target (235.2 / mpg), not their own. Claude's procedure was re-run on the workspace's 314 training cars; its tuning folds are not grouped by car name, as in its code.",
+    "This is one split of 78 cars. The bootstrap intervals (our choice: 10000 resamples of the test cars, seed 2026) show how the errors vary with the cars drawn into the test set; they do not include variation from training, and they are a different measure from the workspace's reported uncertainty (the spread across its ten training parts), so the two are not compared.",
+    "The chat models are ensemble methods (gradient boosting, Extra Trees), from outside the book's chapters 2, 3, 4 and 13 to which the workspace is limited by design. The workspace's aim is a traceable, defendable choice within those chapters, not the most accurate model; the result is reported whichever model has the lower error."
+  ],
+  "predictions": [
+    {
+      "file_line": 11,
+      "car_name": "dodge challenger se",
+      "actual": 15.68,
+      "baseline": 11.350973334958367,
+      "workspace": 15.68,
+      "claude": 14.51088900066172,
+      "gemini_et": 15.595055231741759,
+      "gemini_gb": 14.725523538923124
+    },
+    {
+      "file_line": 12,
+      "car_name": "plymouth 'cuda 340",
+      "actual": 16.8,
+      "baseline": 11.350973334958367,
+      "workspace": 15.065098039215686,
+      "claude": 14.718327727760595,
+      "gemini_et": 15.108544348169643,
+      "gemini_gb": 14.896606366851126
+    },
+    {
+      "file_line": 15,
+      "car_name": "toyota corona mark ii",
+      "actual": 9.799999999999999,
+      "baseline": 11.350973334958367,
+      "workspace": 8.943407407407406,
+      "claude": 9.772354902429036,
+      "gemini_et": 9.692921965285654,
+      "gemini_gb": 10.033513148208938
+    },
+    {
+      "file_line": 17,
+      "car_name": "amc hornet",
+      "actual": 13.066666666666666,
+      "baseline": 11.350973334958367,
+      "workspace": 11.652525252525251,
+      "claude": 10.961417700914899,
+      "gemini_et": 10.81177813539886,
+      "gemini_gb": 10.800569045513246
+    },
+    {
+      "file_line": 25,
+      "car_name": "amc gremlin",
+      "actual": 11.2,
+      "baseline": 11.350973334958367,
+      "workspace": 11.652525252525251,
+      "claude": 10.714079213212127,
+      "gemini_et": 10.931976341233463,
+      "gemini_gb": 10.643603067057011
+    },
+    {
+      "file_line": 34,
+      "car_name": "amc gremlin",
+      "actual": 12.378947368421052,
+      "baseline": 11.350973334958367,
+      "workspace": 12.274747474747471,
+      "claude": 11.691172444586371,
+      "gemini_et": 12.305508971803267,
+      "gemini_gb": 10.923835854409552
+    },
+    {
+      "file_line": 40,
+      "car_name": "pontiac catalina brougham",
+      "actual": 16.8,
+      "baseline": 11.350973334958367,
+      "workspace": 17.23076923076923,
+      "claude": 16.971595639668223,
+      "gemini_et": 17.530781458403293,
+      "gemini_gb": 17.348837590388502
+    },
+    {
+      "file_line": 43,
+      "car_name": "dodge monaco (sw)",
+      "actual": 19.599999999999998,
+      "baseline": 11.350973334958367,
+      "workspace": 18.594871794871796,
+      "claude": 18.406757179797495,
+      "gemini_et": 18.243146313365536,
+      "gemini_gb": 18.604024621326413
+    },
+    {
+      "file_line": 51,
+      "car_name": "opel 1900",
+      "actual": 8.4,
+      "baseline": 11.350973334958367,
+      "workspace": 9.8,
+      "claude": 9.25065505646749,
+      "gemini_et": 9.471365517658052,
+      "gemini_gb": 8.862814435859171
+    },
+    {
+      "file_line": 62,
+      "car_name": "ford pinto runabout",
+      "actual": 11.2,
+      "baseline": 11.350973334958367,
+      "workspace": 9.499636363636364,
+      "claude": 10.025580475753843,
+      "gemini_et": 10.40255558775377,
+      "gemini_gb": 10.23354355802716
+    },
+    {
+      "file_line": 68,
+      "car_name": "mercury marquis",
+      "actual": 21.38181818181818,
+      "baseline": 11.350973334958367,
+      "workspace": 19.097435897435897,
+      "claude": 18.657788248689915,
+      "gemini_et": 17.861852138234674,
+      "gemini_gb": 17.754625589590578
+    },
+    {
+      "file_line": 71,
+      "car_name": "chrysler newport royal",
+      "actual": 18.092307692307692,
+      "baseline": 11.350973334958367,
+      "workspace": 18.164102564102564,
+      "claude": 17.919232400504843,
+      "gemini_et": 17.756955688097,
+      "gemini_gb": 17.47945783030522
+    },
+    {
+      "file_line": 86,
+      "car_name": "buick century 350",
+      "actual": 18.092307692307692,
+      "baseline": 11.350973334958367,
+      "workspace": 18.5948717948718,
+      "claude": 17.4431712610784,
+      "gemini_et": 18.030637595847207,
+      "gemini_gb": 17.09346418020209
+    },
+    {
+      "file_line": 94,
+      "car_name": "plymouth fury gran sedan",
+      "actual": 16.8,
+      "baseline": 11.350973334958367,
+      "workspace": 16.099999999999998,
+      "claude": 17.24563525516803,
+      "gemini_et": 16.591560283480284,
+      "gemini_gb": 17.20386974375217
+    },
+    {
+      "file_line": 99,
+      "car_name": "chevrolet nova custom",
+      "actual": 14.7,
+      "baseline": 11.350973334958367,
+      "workspace": 14.48222222222222,
+      "claude": 13.904752641416719,
+      "gemini_et": 14.198841267052341,
+      "gemini_gb": 13.747212151954422
+    },
+    {
+      "file_line": 100,
+      "car_name": "amc hornet",
+      "actual": 13.066666666666666,
+      "baseline": 11.350973334958367,
+      "workspace": 12.11980676328502,
+      "claude": 12.305358355207817,
+      "gemini_et": 12.516213882512904,
+      "gemini_gb": 12.05619247349768
+    },
+    {
+      "file_line": 103,
+      "car_name": "volkswagen super beetle",
+      "actual": 9.046153846153846,
+      "baseline": 11.350973334958367,
+      "workspace": 8.622536594950388,
+      "claude": 8.693711275560338,
+      "gemini_et": 9.139798569638474,
+      "gemini_gb": 9.02556396901986
+    },
+    {
+      "file_line": 108,
+      "car_name": "amc gremlin",
+      "actual": 13.066666666666666,
+      "baseline": 11.350973334958367,
+      "workspace": 11.4975845410628,
+      "claude": 12.090406655253249,
+      "gemini_et": 12.23015414000298,
+      "gemini_gb": 11.533576674197237
+    },
+    {
+      "file_line": 112,
+      "car_name": "maxda rx3",
+      "actual": 13.066666666666666,
+      "baseline": 11.350973334958367,
+      "workspace": 10.166019493177387,
+      "claude": 10.360879944411769,
+      "gemini_et": 10.784748543357354,
+      "gemini_gb": 10.483943402383312
+    },
+    {
+      "file_line": 114,
+      "car_name": "mercury capri v6",
+      "actual": 11.2,
+      "baseline": 11.350973334958367,
+      "workspace": 11.4975845410628,
+      "claude": 11.1805107100046,
+      "gemini_et": 11.056774885282067,
+      "gemini_gb": 10.791522540388332
+    },
+    {
+      "file_line": 121,
+      "car_name": "volvo 144ea",
+      "actual": 12.378947368421052,
+      "baseline": 11.350973334958367,
+      "workspace": 11.030917874396136,
+      "claude": 11.114980064821278,
+      "gemini_et": 11.771502118492736,
+      "gemini_gb": 11.297211667902628
+    },
+    {
+      "file_line": 124,
+      "car_name": "toyota mark ii",
+      "actual": 11.76,
+      "baseline": 11.350973334958367,
+      "workspace": 9.942028985507244,
+      "claude": 11.311062851008234,
+      "gemini_et": 11.410795954340873,
+      "gemini_gb": 11.495046931696361
+    },
+    {
+      "file_line": 128,
+      "car_name": "amc hornet",
+      "actual": 12.378947368421052,
+      "baseline": 11.350973334958367,
+      "workspace": 11.684251207729467,
+      "claude": 11.761691519066252,
+      "gemini_et": 12.30960178922521,
+      "gemini_gb": 11.15219692141802
+    },
+    {
+      "file_line": 139,
+      "car_name": "dodge coronet custom (sw)",
+      "actual": 16.8,
+      "baseline": 11.350973334958367,
+      "workspace": 15.726666666666668,
+      "claude": 16.724491607755763,
+      "gemini_et": 16.21323485314939,
+      "gemini_gb": 16.09140295730516
+    },
+    {
+      "file_line": 146,
+      "car_name": "datsun 710",
+      "actual": 7.35,
+      "baseline": 11.350973334958367,
+      "workspace": 8.899032258064516,
+      "claude": 8.17822511840336,
+      "gemini_et": 7.69600352891587,
+      "gemini_gb": 8.060461235789674
+    },
+    {
+      "file_line": 147,
+      "car_name": "dodge colt",
+      "actual": 8.4,
+      "baseline": 11.350973334958367,
+      "workspace": 8.42871794871795,
+      "claude": 8.606166685084895,
+      "gemini_et": 9.193155183210223,
+      "gemini_gb": 8.530659194670248
+    },
+    {
+      "file_line": 152,
+      "car_name": "fiat x1.9",
+      "actual": 7.587096774193548,
+      "baseline": 11.350973334958367,
+      "workspace": 9.418051282051282,
+      "claude": 8.088285760248853,
+      "gemini_et": 8.851801391437736,
+      "gemini_gb": 8.16012533485182
+    },
+    {
+      "file_line": 155,
+      "car_name": "mercury monarch",
+      "actual": 15.68,
+      "baseline": 11.350973334958367,
+      "workspace": 14.808888888888887,
+      "claude": 13.269586740841937,
+      "gemini_et": 15.030646311341854,
+      "gemini_gb": 14.27831002261488
+    },
+    {
+      "file_line": 161,
+      "car_name": "buick century",
+      "actual": 13.835294117647058,
+      "baseline": 11.350973334958367,
+      "workspace": 13.665555555555557,
+      "claude": 14.084873661204004,
+      "gemini_et": 13.650111479288334,
+      "gemini_gb": 14.203265324473447
+    },
+    {
+      "file_line": 162,
+      "car_name": "chevroelt chevelle malibu",
+      "actual": 14.7,
+      "baseline": 11.350973334958367,
+      "workspace": 15.026666666666666,
+      "claude": 14.5814233531684,
+      "gemini_et": 14.9522856809436,
+      "gemini_gb": 14.78140061366876
+    },
+    {
+      "file_line": 164,
+      "car_name": "plymouth fury",
+      "actual": 13.066666666666666,
+      "baseline": 11.350973334958367,
+      "workspace": 15.026666666666666,
+      "claude": 13.988099331023236,
+      "gemini_et": 13.619245944383442,
+      "gemini_gb": 14.544191150003167
+    },
+    {
+      "file_line": 168,
+      "car_name": "toyota corolla",
+      "actual": 8.110344827586207,
+      "baseline": 11.350973334958367,
+      "workspace": 8.078717948717948,
+      "claude": 8.539289352359788,
+      "gemini_et": 8.724973431151875,
+      "gemini_gb": 8.519007780760303
+    },
+    {
+      "file_line": 170,
+      "car_name": "amc gremlin",
+      "actual": 11.76,
+      "baseline": 11.350973334958367,
+      "workspace": 11.42328548644338,
+      "claude": 11.700657205020342,
+      "gemini_et": 11.795218259943125,
+      "gemini_gb": 11.08418731123511
+    },
+    {
+      "file_line": 174,
+      "car_name": "datsun 710",
+      "actual": 9.799999999999999,
+      "baseline": 11.350973334958367,
+      "workspace": 9.845687645687644,
+      "claude": 10.075142221987278,
+      "gemini_et": 9.8996529131329,
+      "gemini_gb": 9.816218958240816
+    },
+    {
+      "file_line": 182,
+      "car_name": "honda civic cvcc",
+      "actual": 7.127272727272727,
+      "baseline": 11.350973334958367,
+      "workspace": 7.354789833822092,
+      "claude": 7.943945875782141,
+      "gemini_et": 7.583828951919637,
+      "gemini_gb": 7.891180213352336
+    },
+    {
+      "file_line": 184,
+      "car_name": "opel 1900",
+      "actual": 9.408,
+      "baseline": 11.350973334958367,
+      "workspace": 8.743151979565772,
+      "claude": 8.74735120603762,
+      "gemini_et": 9.258995925409653,
+      "gemini_gb": 8.947869814703765
+    },
+    {
+      "file_line": 186,
+      "car_name": "dodge colt",
+      "actual": 9.046153846153846,
+      "baseline": 11.350973334958367,
+      "workspace": 9.387883107626514,
+      "claude": 8.904218296358804,
+      "gemini_et": 8.920724939629315,
+      "gemini_gb": 8.882459875459654
+    },
+    {
+      "file_line": 189,
+      "car_name": "dodge coronet brougham",
+      "actual": 14.7,
+      "baseline": 11.350973334958367,
+      "workspace": 15.917665782493367,
+      "claude": 15.554037636225122,
+      "gemini_et": 16.07915864922578,
+      "gemini_gb": 15.502006737909689
+    },
+    {
+      "file_line": 195,
+      "car_name": "amc hornet",
+      "actual": 10.453333333333333,
+      "baseline": 11.350973334958367,
+      "workspace": 11.872982456140347,
+      "claude": 12.692756254379633,
+      "gemini_et": 11.825965886457432,
+      "gemini_gb": 12.445962075195444
+    },
+    {
+      "file_line": 200,
+      "car_name": "dodge aspen se",
+      "actual": 11.76,
+      "baseline": 11.350973334958367,
+      "workspace": 12.128780487804876,
+      "claude": 13.013623971885204,
+      "gemini_et": 12.3447764666714,
+      "gemini_gb": 13.191833735592915
+    },
+    {
+      "file_line": 206,
+      "car_name": "toyota corolla",
+      "actual": 8.4,
+      "baseline": 11.350973334958367,
+      "workspace": 7.403631840796019,
+      "claude": 8.117949078865772,
+      "gemini_et": 8.406187940564797,
+      "gemini_gb": 8.272644849049247
+    },
+    {
+      "file_line": 211,
+      "car_name": "toyota mark ii",
+      "actual": 12.378947368421052,
+      "baseline": 11.350973334958367,
+      "workspace": 10.248973143759873,
+      "claude": 10.630283596783832,
+      "gemini_et": 11.21943148451097,
+      "gemini_gb": 9.847599873109184
+    },
+    {
+      "file_line": 225,
+      "car_name": "mercury cougar brougham",
+      "actual": 15.68,
+      "baseline": 11.350973334958367,
+      "workspace": 15.568833746898262,
+      "claude": 14.707305652931804,
+      "gemini_et": 14.671313914809486,
+      "gemini_gb": 14.747761877126857
+    },
+    {
+      "file_line": 228,
+      "car_name": "plymouth volare custom",
+      "actual": 12.378947368421052,
+      "baseline": 11.350973334958367,
+      "workspace": 11.863834251245736,
+      "claude": 12.623408086120698,
+      "gemini_et": 12.21681889353218,
+      "gemini_gb": 12.820342960222058
+    },
+    {
+      "file_line": 229,
+      "car_name": "ford granada",
+      "actual": 12.713513513513513,
+      "baseline": 11.350973334958367,
+      "workspace": 12.77838709677419,
+      "claude": 13.032000959791207,
+      "gemini_et": 13.167950015464246,
+      "gemini_gb": 13.024599513378321
+    },
+    {
+      "file_line": 234,
+      "car_name": "volkswagen rabbit custom",
+      "actual": 8.110344827586207,
+      "baseline": 11.350973334958367,
+      "workspace": 7.762828968029646,
+      "claude": 7.562659818438178,
+      "gemini_et": 7.524023734282389,
+      "gemini_gb": 7.709324404899227
+    },
+    {
+      "file_line": 242,
+      "car_name": "datsun 810",
+      "actual": 10.69090909090909,
+      "baseline": 11.350973334958367,
+      "workspace": 9.806218322823234,
+      "claude": 10.033068009363287,
+      "gemini_et": 10.729942906829775,
+      "gemini_gb": 9.743267908393355
+    },
+    {
+      "file_line": 244,
+      "car_name": "mazda rx-4",
+      "actual": 10.93953488372093,
+      "baseline": 11.350973334958367,
+      "workspace": 9.425592635212888,
+      "claude": 9.977756529984962,
+      "gemini_et": 10.065031183832385,
+      "gemini_gb": 10.734650375319836
+    },
+    {
+      "file_line": 249,
+      "car_name": "honda civic cvcc",
+      "actual": 6.515235457063711,
+      "baseline": 11.350973334958367,
+      "workspace": 7.611258959440087,
+      "claude": 7.022659905305645,
+      "gemini_et": 6.96089986811739,
+      "gemini_gb": 6.827059424740474
+    },
+    {
+      "file_line": 272,
+      "car_name": "plymouth sapporo",
+      "actual": 10.137931034482758,
+      "baseline": 11.350973334958367,
+      "workspace": 9.476258447546265,
+      "claude": 9.478968084344743,
+      "gemini_et": 9.664509193820836,
+      "gemini_gb": 9.831013759116287
+    },
+    {
+      "file_line": 275,
+      "car_name": "audi 5000",
+      "actual": 11.586206896551722,
+      "baseline": 11.350973334958367,
+      "workspace": 10.128695652173912,
+      "claude": 9.6058261911356,
+      "gemini_et": 10.297101906847873,
+      "gemini_gb": 9.520046212595952
+    },
+    {
+      "file_line": 277,
+      "car_name": "saab 99gle",
+      "actual": 10.888888888888888,
+      "baseline": 11.350973334958367,
+      "workspace": 10.128695652173912,
+      "claude": 9.511387840759435,
+      "gemini_et": 10.26162230858421,
+      "gemini_gb": 9.296376558468983
+    },
+    {
+      "file_line": 284,
+      "car_name": "amc concord dl 6",
+      "actual": 11.643564356435643,
+      "baseline": 11.350973334958367,
+      "workspace": 11.888698245383212,
+      "claude": 11.534138381990525,
+      "gemini_et": 11.896383812197534,
+      "gemini_gb": 11.883881399650758
+    },
+    {
+      "file_line": 289,
+      "car_name": "dodge st. regis",
+      "actual": 12.923076923076923,
+      "baseline": 11.350973334958367,
+      "workspace": 13.753162555344716,
+      "claude": 13.839527121597618,
+      "gemini_et": 13.73970279279018,
+      "gemini_gb": 13.991565227700491
+    },
+    {
+      "file_line": 294,
+      "car_name": "vw rabbit custom",
+      "actual": 7.3730407523510975,
+      "baseline": 11.350973334958367,
+      "workspace": 6.47992219099813,
+      "claude": 6.76480985479605,
+      "gemini_et": 7.000168239433016,
+      "gemini_gb": 6.962732950873959
+    },
+    {
+      "file_line": 296,
+      "car_name": "dodge colt hatchback custom",
+      "actual": 6.588235294117646,
+      "baseline": 11.350973334958367,
+      "workspace": 6.981425748949476,
+      "claude": 7.024968312966677,
+      "gemini_et": 6.953909859693766,
+      "gemini_gb": 6.867158306932499
+    },
+    {
+      "file_line": 308,
+      "car_name": "oldsmobile omega brougham",
+      "actual": 8.776119402985074,
+      "baseline": 11.350973334958367,
+      "workspace": 9.704904062895157,
+      "claude": 9.098215576106968,
+      "gemini_et": 9.004295476652619,
+      "gemini_gb": 8.980695390329439
+    },
+    {
+      "file_line": 315,
+      "car_name": "ford fairmont",
+      "actual": 8.909090909090908,
+      "baseline": 11.350973334958367,
+      "workspace": 9.7135164180271,
+      "claude": 8.746014428263365,
+      "gemini_et": 9.68847230986988,
+      "gemini_gb": 8.773903764153143
+    },
+    {
+      "file_line": 319,
+      "car_name": "toyota corona liftback",
+      "actual": 7.892617449664429,
+      "baseline": 11.350973334958367,
+      "workspace": 8.217537452749715,
+      "claude": 8.368289051938193,
+      "gemini_et": 7.7649687473694415,
+      "gemini_gb": 8.176281450443936
+    },
+    {
+      "file_line": 322,
+      "car_name": "toyota corolla",
+      "actual": 7.304347826086955,
+      "baseline": 11.350973334958367,
+      "workspace": 6.744448649071987,
+      "claude": 7.216501713072025,
+      "gemini_et": 7.011459493011496,
+      "gemini_gb": 7.2593981834956
+    },
+    {
+      "file_line": 324,
+      "car_name": "dodge colt",
+      "actual": 8.43010752688172,
+      "baseline": 11.350973334958367,
+      "workspace": 8.394442812769782,
+      "claude": 8.610830403275152,
+      "gemini_et": 8.982709904050017,
+      "gemini_gb": 8.712233292839628
+    },
+    {
+      "file_line": 326,
+      "car_name": "vw rabbit c (diesel)",
+      "actual": 5.309255079006772,
+      "baseline": 11.350973334958367,
+      "workspace": 5.779323288791143,
+      "claude": 5.42278580303415,
+      "gemini_et": 5.621988183349025,
+      "gemini_gb": 5.941215967141765
+    },
+    {
+      "file_line": 330,
+      "car_name": "honda civic 1500 gl",
+      "actual": 5.27354260089686,
+      "baseline": 11.350973334958367,
+      "workspace": 6.6886876248899085,
+      "claude": 6.541485555341301,
+      "gemini_et": 6.8022069124838165,
+      "gemini_gb": 6.71948707918019
+    },
+    {
+      "file_line": 336,
+      "car_name": "triumph tr7 coupe",
+      "actual": 6.72,
+      "baseline": 11.350973334958367,
+      "workspace": 6.550628487977886,
+      "claude": 8.40172404047011,
+      "gemini_et": 7.624214173412277,
+      "gemini_gb": 8.145464457008957
+    },
+    {
+      "file_line": 344,
+      "car_name": "toyota starlet",
+      "actual": 6.015345268542199,
+      "baseline": 11.350973334958367,
+      "workspace": 6.640265349942768,
+      "claude": 6.2425072499491945,
+      "gemini_et": 6.64661330839355,
+      "gemini_gb": 6.44391778193009
+    },
+    {
+      "file_line": 349,
+      "car_name": "toyota tercel",
+      "actual": 6.238726790450928,
+      "baseline": 11.350973334958367,
+      "workspace": 6.638680273584256,
+      "claude": 6.527165155839687,
+      "gemini_et": 6.434310187436602,
+      "gemini_gb": 6.73198617335525
+    },
+    {
+      "file_line": 357,
+      "car_name": "toyota corolla",
+      "actual": 7.2592592592592595,
+      "baseline": 11.350973334958367,
+      "workspace": 7.351790000731467,
+      "claude": 7.393666593100647,
+      "gemini_et": 7.145587272771982,
+      "gemini_gb": 7.395779823483511
+    },
+    {
+      "file_line": 360,
+      "car_name": "peugeot 505s turbo diesel",
+      "actual": 8.370106761565836,
+      "baseline": 11.350973334958367,
+      "workspace": 7.853793660407834,
+      "claude": 10.03702829063874,
+      "gemini_et": 8.583123995865149,
+      "gemini_gb": 10.041859834829731
+    },
+    {
+      "file_line": 361,
+      "car_name": "volvo diesel",
+      "actual": 7.6612377850162865,
+      "baseline": 11.350973334958367,
+      "workspace": 7.853793660407834,
+      "claude": 10.841766841835918,
+      "gemini_et": 10.571796670504883,
+      "gemini_gb": 10.411634452386785
+    },
+    {
+      "file_line": 364,
+      "car_name": "buick century",
+      "actual": 10.5,
+      "baseline": 11.350973334958367,
+      "workspace": 11.906882325170876,
+      "claude": 11.46295211711576,
+      "gemini_et": 11.829173915787319,
+      "gemini_gb": 11.423590877421072
+    },
+    {
+      "file_line": 365,
+      "car_name": "oldsmobile cutlass ls",
+      "actual": 8.842105263157894,
+      "baseline": 11.350973334958367,
+      "workspace": 12.632225063938618,
+      "claude": 12.684697322126818,
+      "gemini_et": 10.381484799112389,
+      "gemini_gb": 10.709071134370397
+    },
+    {
+      "file_line": 368,
+      "car_name": "chevrolet cavalier",
+      "actual": 8.4,
+      "baseline": 11.350973334958367,
+      "workspace": 8.23273596176822,
+      "claude": 8.371868136871491,
+      "gemini_et": 8.220500105040804,
+      "gemini_gb": 8.434571340698957
+    },
+    {
+      "file_line": 377,
+      "car_name": "mazda glc custom l",
+      "actual": 6.356756756756757,
+      "baseline": 11.350973334958367,
+      "workspace": 7.075195759026779,
+      "claude": 6.612184586955087,
+      "gemini_et": 6.888883498095285,
+      "gemini_gb": 6.855196001708663
+    },
+    {
+      "file_line": 380,
+      "car_name": "mercury lynx l",
+      "actual": 6.533333333333333,
+      "baseline": 11.350973334958367,
+      "workspace": 6.595208530639447,
+      "claude": 6.598726720804071,
+      "gemini_et": 6.916127004467176,
+      "gemini_gb": 6.916938624510038
+    },
+    {
+      "file_line": 383,
+      "car_name": "toyota corolla",
+      "actual": 6.917647058823529,
+      "baseline": 11.350973334958367,
+      "workspace": 7.019434734844701,
+      "claude": 6.931559849673012,
+      "gemini_et": 6.861992719577935,
+      "gemini_gb": 7.294645571776398
+    },
+    {
+      "file_line": 390,
+      "car_name": "ford granada l",
+      "actual": 10.69090909090909,
+      "baseline": 11.350973334958367,
+      "workspace": 10.118681840672934,
+      "claude": 9.73565783776073,
+      "gemini_et": 9.603182464392061,
+      "gemini_gb": 8.934529567935705
+    },
+    {
+      "file_line": 393,
+      "car_name": "chevrolet camaro",
+      "actual": 8.71111111111111,
+      "baseline": 11.350973334958367,
+      "workspace": 9.117738791423,
+      "claude": 8.85668493894247,
+      "gemini_et": 9.308716538388252,
+      "gemini_gb": 9.36068075528295
+    },
+    {
+      "file_line": 395,
+      "car_name": "vw pickup",
+      "actual": 5.345454545454545,
+      "baseline": 11.350973334958367,
+      "workspace": 6.5078300761214605,
+      "claude": 5.958746144100941,
+      "gemini_et": 6.257970506458146,
+      "gemini_gb": 6.471525808342314
+    }
+  ]
+}
