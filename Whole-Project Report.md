@@ -1,4 +1,4 @@
-# An Agentic AI Workspace for Guided Development of Supervised Machine Learning Models: Supporting Explained Decision-Making, Model Selection, and Traceable Reporting
+# An Agentic AI Workspace for Guided Development of Supervised Machine Learning Models
 
 ## Abstract
 
